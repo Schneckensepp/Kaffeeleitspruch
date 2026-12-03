@@ -1,4 +1,5 @@
-
+const sprueche = [
+  
   "Der Kaffee nimmt alle möglichen Zustände an, bis die falsche Taste gedrückt wird.\nHandlungsregel: Die Auswahl ist vor der Messung zu klären.",
 
   "Kleine Ursachen erzeugen große Kaffeeflecken.\nHandlungsregel: Volle Tassen werden nicht am äußersten Tischrand abgestellt.",
