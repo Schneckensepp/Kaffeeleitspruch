@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaffee-Leitspruch des Tages</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f4ece6;
+      color: #3e2723;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .karte {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      max-width: 450px;
+      width: 100%;
+    }
+    .datum {
+      font-size: 0.85rem;
+      color: #a1887f;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 1.15rem;
+      color: #8d6e63;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+    .leitspruch {
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.4;
+      margin: 0 0 25px 0;
+    }
+    .regel-box {
+      background-color: #faf6f3;
+      border-left: 4px solid #8d6e63;
+      padding: 15px;
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #5d4037;
+    }
+    .regel-titel {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+      color: #3e2723;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="karte">
+    <div class="datum" id="datum"></div>
+    <h1>☕ Kaffee-Leitspruch des Tages</h1>
+    <p class="leitspruch" id="spruch"></p>
+    <div class="regel-box">
+      <span class="regel-titel">Handlungsregel</span>
+      <span id="regel"></span>
+    </div>
+  </div>
+
+  <script>
+const sprueche = [
+  "Wer den Kaffee annimmt, nimmt auch den Montag an.\nHandlungsregel: Vor dem ersten Schluck sind Beschwerden über den Wochenbeginn philosophisch unzulässig.",
+
+  "Ich trinke, also bin ich.\nHandlungsregel: Die Anwesenheit bei der Kaffeerunde gilt erst nach dem ersten Schluck als bewiesen.",
+
+  "Der Weg zur Erkenntnis führt durch den Filter.\nHandlungsregel: Wichtige Entscheidungen dürfen ausschließlich bei laufender Kaffeemaschine vorbereitet werden.",
+
+  "Das Häferl ist leer, doch der Wille bleibt stark.\nHandlungsregel: Wer den letzten Kaffee nimmt, setzt unverzüglich einen neuen auf.",
+
+  "Man steigt niemals zweimal in denselben Kaffee.\nHandlungsregel: Aufgewärmter Kaffee ist als neues, meist schlechteres Getränk zu betrachten.",
+
+  "Auch der längste Arbeitstag beginnt mit einem kleinen Espresso.\nHandlungsregel: Große Probleme werden zuerst in kleinen Tassen behandelt.",
+
+  "Der Kaffee kennt keinen Zufall, nur verspätete Milch.\nHandlungsregel: Fehlende Zutaten sind das Ergebnis mangelnder Vorbereitung und kein Schicksal.",
+
+  "Wo Kaffee ist, dort ist Hoffnung.\nHandlungsregel: Solange die Maschine funktioniert, darf keine Krise endgültig genannt werden.",
+
+  "Der Mensch ist zur Kaffeepause verurteilt.\nHandlungsregel: Freiheit besteht darin, den Zeitpunkt der Pause selbst zu bestimmen.",
+
+  "Nicht der Kaffee ist bitter, sondern die Erwartung war zu süß.\nHandlungsregel: Vor dem Nachzuckern ist kurz über die eigenen Ansprüche nachzudenken.",
+
+  "Die Bohne trägt bereits das Häferl in sich.\nHandlungsregel: Jede Packung Kaffee ist mit dem Respekt vor ihrem zukünftigen Zustand zu behandeln.",
+
+  "Wer schweigt, hat entweder Weisheit oder gerade einen Schluck im Mund.\nHandlungsregel: Schweigen während des Trinkens darf nicht als Zustimmung protokolliert werden.",
+
+  "Der frühe Mensch bekommt den frischen Kaffee.\nHandlungsregel: Zuspätkommende akzeptieren den Zustand der Kanne ohne Sudern.",
+
+  "Kaffee ist die Antwort, selbst wenn die Frage unklar war.\nHandlungsregel: Bei unübersichtlichen Problemen ist zuerst eine Runde einzuberufen.",
+
+  "Die Wahrheit liegt nicht im Wein, sondern morgens im Doppelten.\nHandlungsregel: Vor 09:00 Uhr gelten nur Aussagen nach ausreichender Koffeinversorgung.",
+
+  "Wer den Löffel kreisen lässt, bewegt auch die Welt.\nHandlungsregel: Umrühren ist als symbolischer Beitrag zur allgemeinen Ordnung anzuerkennen.",
+
+  "Das gute Leben beginnt dort, wo der schlechte Kaffee endet.\nHandlungsregel: Qualitätsmängel sind offen anzusprechen, auch wenn die Maschine beleidigt reagiert.",
+
+  "Ein ungeprüftes Häferl ist es nicht wert, getrunken zu werden.\nHandlungsregel: Vor dem Einschenken ist auf Rückstände unbekannter Herkunft zu prüfen.",
+
+  "Zwischen Reiz und Reaktion liegt eine Kaffeepause.\nHandlungsregel: Auf provokante E-Mails wird frühestens nach einem Kaffee geantwortet.",
+
+  "Der Weise verlangt nicht mehr Zeit, sondern stärkeren Kaffee.\nHandlungsregel: Terminprobleme sind nicht durch Hektik, sondern durch Dosierung zu lösen.",
+
+  "Alles fließt, idealerweise Kaffee.\nHandlungsregel: Stockt die Maschine, ruht auch die gesellschaftliche Ordnung.",
+
+  "Das Nichts ist leichter zu ertragen als koffeinfreier Kaffee.\nHandlungsregel: Entkoffeinierte Angebote sind deutlich zu kennzeichnen.",
+
+  "Wer die Bohne beherrscht, beherrscht den Vormittag.\nHandlungsregel: Die Bedienung der Maschine gehört zum philosophischen Grundwissen.",
+
+  "Der Kaffee wird nicht kalt, er entfernt sich nur von seinem Ideal.\nHandlungsregel: Längere Diskussionen müssen rechtzeitig durch einen Schluck unterbrochen werden.",
+
+  "Ohne Gegensätze keine Erkenntnis, ohne Wasser kein Kaffee.\nHandlungsregel: Der Tank ist nachzufüllen, bevor abstrakte Debatten begonnen werden.",
+
+  "Das Häferl begrenzt den Kaffee und gibt ihm dadurch Sinn.\nHandlungsregel: Überfüllen ist kein Zeichen von Großzügigkeit, sondern von Maßlosigkeit.",
+
+  "Wer alles versteht, hat vermutlich zu wenig Kaffee getrunken.\nHandlungsregel: Übertriebene Selbstsicherheit verlangt eine weitere Runde.",
+
+  "Die Freiheit des Einzelnen endet am letzten Schluck des anderen.\nHandlungsregel: Fremde Häferl bleiben unberührt.",
+
+  "Kaffee ohne Gespräch ist bloß Flüssigkeitsaufnahme.\nHandlungsregel: Mindestens ein belangloses Thema ist pro Runde verpflichtend.",
+
+  "Gespräch ohne Kaffee ist eine Besprechung.\nHandlungsregel: Für echte Kaffeerunden sind Getränke physisch bereitzustellen.",
+
+  "Der Wille zum Kaffee ist stärker als der Wille zur Leistung.\nHandlungsregel: Beide Kräfte sind durch vernünftige Pausen miteinander zu versöhnen.",
+
+  "Man muss sich den Kaffeetrinker als glücklich vorstellen.\nHandlungsregel: Auch beim dritten Maschinenfehler ist eine gewisse Würde zu bewahren.",
+
+  "Das Absurde beginnt mit einer leeren Packung im Regal.\nHandlungsregel: Leere Verpackungen dürfen nicht als Vorrat getarnt werden.",
+
+  "Die Existenz geht dem Espresso voraus, aber nur knapp.\nHandlungsregel: Morgendliche Grundsatzdiskussionen sind bis nach dem Bezug aufzuschieben.",
+
+  "Wer Kaffee kocht, übernimmt Verantwortung für die Gemeinschaft.\nHandlungsregel: Die Stärke ist nicht nach persönlichen Rachemotiven zu wählen.",
+
+  "Milch ist die Diplomatie zwischen Bohne und Magen.\nHandlungsregel: Ihre Verwendung darf weder verspottet noch missionarisch empfohlen werden.",
+
+  "Zucker ist der Optimismus im Kaffee.\nHandlungsregel: Jeder darf sich die Realität in angemessenem Umfang versüßen.",
+
+  "Der Espresso ist kurz, die Wirkung aber nachhaltig.\nHandlungsregel: Wortmeldungen sollen diesem Vorbild folgen.",
+
+  "Ein Cappuccino ist nur ein Espresso mit gesellschaftlicher Unterstützung.\nHandlungsregel: Hilfe anzunehmen mindert nicht die Stärke des Einzelnen.",
+
+  "Wer stets denselben Kaffee trinkt, wird dennoch nie derselbe bleiben.\nHandlungsregel: Persönliche Entwicklung ist auch am Stammplatz möglich.",
+
+  "Das Häferl ist halb voll, sofern noch jemand nachschenkt.\nHandlungsregel: Optimismus setzt überprüfbare Vorräte voraus.",
+
+  "Der Pessimist sieht die leere Tasse, der Realist geht zur Maschine.\nHandlungsregel: Probleme sind praktisch und ohne unnötige Rundmails zu lösen.",
+
+  "Koffein ist die List der Vernunft.\nHandlungsregel: Müdigkeit darf überwunden, aber nicht dauerhaft ignoriert werden.",
+
+  "Die Pause ist nicht das Gegenteil der Arbeit, sondern ihre Voraussetzung.\nHandlungsregel: Kaffeerunden sind als vorbeugende Instandhaltung des Personals zu betrachten.",
+
+  "Wer zuerst an der Maschine ist, trägt die Last der Entscheidung.\nHandlungsregel: Die Stärke bestimmt der Erste, nicht jedoch die Tassenreihenfolge.",
+
+  "Eine Bohne allein macht noch keinen Kaffee.\nHandlungsregel: Einzelkämpfertum endet spätestens beim Nachfüllen des Wassertanks.",
+
+  "Erkenntnis entsteht, wenn heißes Wasser auf gemahlene Überzeugungen trifft.\nHandlungsregel: Meinungen dürfen in der Runde gefiltert werden.",
+
+  "Der Kaffee fragt nicht nach Status, sondern nach einem sauberen Häferl.\nHandlungsregel: Rangordnungen gelten vor der Maschine nur eingeschränkt.",
+
+  "Im Angesicht der Kaffeemaschine sind alle gleich durstig.\nHandlungsregel: Vordrängeln aufgrund organisatorischer Bedeutung ist unzulässig.",
+
+  "Die Maschine schweigt, aber ihre Fehlermeldung spricht deutlich.\nHandlungsregel: Rote Symbole sind zu lesen und nicht durch wiederholtes Drücken zu widerlegen.",
+
+  "Wer den Tresterbehälter ignoriert, verdrängt die Folgen seines Genusses.\nHandlungsregel: Entleeren gehört untrennbar zum Kaffeetrinken.",
+
+  "Das Wasser erinnert sich an jede unterlassene Entkalkung.\nHandlungsregel: Wartung ist Ausdruck historischen Bewusstseins.",
+
+  "Ein sauberer Löffel ist der Anfang jeder Zivilisation.\nHandlungsregel: Benutzte Löffel kehren nicht in den allgemeinen Bestand zurück.",
+
+  "Die Gemeinschaft erkennt man daran, wer die letzte Milch ersetzt.\nHandlungsregel: Aufbrauchen ohne Nachschub ist moralisch bedenklich.",
+
+  "Auch ein schwacher Kaffee kann eine starke Diskussion auslösen.\nHandlungsregel: Getränkekritik ist sachlich und mit Verbesserungsvorschlag vorzubringen.",
+
